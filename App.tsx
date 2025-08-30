@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View , ScrollView } from 'react-native';
+import Card from './card';
 
 export default function App() {
   
@@ -11,7 +12,7 @@ export default function App() {
     title: String
   }
 
-  /*const listProdutos = [
+  /* const listProdutos = [
     {
       "nome" : "mousse de maracuja" , 
       "preco" : 12.50
@@ -39,33 +40,28 @@ export default function App() {
   const [listProdutos , setListProdutos] = useState<Produto[]>([])
 
   return (
-    <View style={styles.container}>
-      {listProdutos.map((prod , i) => (
-        <View style={styles.listItem}>
-          <Text
-          key={i}>
-            {prod.title}
-          </Text>
-          <Text>
-            {prod.price}
-          </Text>
-        </View>
-      ))}
-      <StatusBar style="auto" />
-    </View>
+    <ScrollView>
+      <View style={styles.container}>
+        {listProdutos.map((prod , i) => (
+          <Card
+            price={prod.price}
+            id={i}
+            img={prod.image}
+            title={prod.title}
+          ></Card>
+        ))}
+        <StatusBar style="auto" />
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffb3b3ff',
     alignItems: 'center',
     justifyContent: 'center',
+    padding: 20
   },
-  listItem: {
-    flexDirection: 'row',
-    gap: 10 ,
-    padding: 5
-  }
+  
 });
